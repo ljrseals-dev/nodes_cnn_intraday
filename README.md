@@ -108,3 +108,18 @@ Other assumptions: every item under "Data, labels, metrics", the architecture ch
 - Your trading scripts and Drive files, pasted or uploaded. **Not provided so far; this is the synthetic baseline only.**
 - Real costs, slippage, position limits and execution timing.
 - Walk-forward testing, several seeds, simple baselines (logistic regression, momentum rule) and paper trading.
+
+
+## Reusable causal candlestick module
+
+An additive NumPy-only module is available in [`candlestick/`](candlestick/README.md). It provides 15 causal OHLCV candle features, an explicit-backprop 8/16-filter 1-D CNN with an 8-value embedding, a dual-branch intermarket fusion model, strict row/timestamp alignment helpers, and gradient/causality tests. The original `model.py`, `train.py`, `train_numpy.py`, `linear_baseline.py`, and `intermarket_wf.py` remain the baseline and are not replaced.
+
+Install development dependencies and run:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m examples.train_fusion
+```
+
+The example compares the existing intermarket trainer, candlestick-only CNN, fusion model, and majority-class baseline on identical synthetic chronological folds. Its outputs are synthetic research diagnostics, not real-market evidence or trading-performance claims.
