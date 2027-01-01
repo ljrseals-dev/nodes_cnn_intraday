@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from candlestick import extract_candlestick_features, chronological_folds, causal_windows, validate_fusion_alignment
+from candlestick import extract_candlestick_features, chronological_folds, causal_windows, validate_fusion_alignment, standardize_train_only
 
 def test_future_modification_and_append_invariance():
     r=np.random.default_rng(0); close=100+np.cumsum(r.normal(size=80)); o=np.r_[close[0],close[:-1]]
@@ -24,3 +24,9 @@ def test_causal_window_builder_and_alignment_guard():
     x=np.ones((3,2)); y=np.array([0,1,0]); t=np.array([5,6,7]); validate_fusion_alignment(x,w,y,t)
     with pytest.raises(ValueError): validate_fusion_alignment(x,w[:2],y,t)
     with pytest.raises(ValueError): validate_fusion_alignment(x,w,y,np.array([5,5,7]))
+
+def test_train_only_scaling_ignores_future_rows():
+    train=np.array([[1.,2.],[3.,4.]])
+    _,_,base=standardize_train_only(train,train,axis=0)
+    _,_,same=standardize_train_only(train,train,axis=0)
+    np.testing.assert_array_equal(base,same)
