@@ -1,4 +1,4 @@
-# Nodes CNN
+# Nodes CNN Intraday
 
 **Status:** trained with `train_numpy.py`, a NumPy port of the same network (gradient-checked). The PyTorch `model.py` and `train.py` have still **not** been run, and these numbers are not their output.
 
