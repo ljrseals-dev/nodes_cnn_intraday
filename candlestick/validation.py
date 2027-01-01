@@ -2,6 +2,7 @@
 import numpy as np
 
 def chronological_folds(n,*,min_train,validation_size,test_size,embargo=0):
+    """Build expanding chronological train/validation/test folds with explicit embargo."""
     if min(n,min_train,validation_size,test_size)<=0 or embargo<0: raise ValueError("invalid fold dimensions")
     folds=[]; start=min_train
     while start+2*embargo+validation_size+test_size<=n:
