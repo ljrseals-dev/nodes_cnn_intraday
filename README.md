@@ -81,7 +81,7 @@ The first five rows are known pitfalls entered in advance, not failures observed
 | Failure mode | Symptom | Root cause | Fix | Date |
 |---|---|---|---|---|
 | Look-ahead bias | Implausibly high accuracy | Window includes bar t+1 | Window ends at t; tamper-the-future check | 2026-12-24 |
-| Non-stationarity / regime shift | Val good, test poor | Relationship changes over time | Walk-forward evaluation (not yet built) | 2026-12-24 |
+| Non-stationarity / regime shift | Val good, test poor | Relationship changes over time | Chronological walk-forward evaluation is available in `intermarket_wf.py` and the new candlestick module example; real-market evaluation still requires supplied market data | 2026-12-24 |
 | Small-sample overfitting | Train loss falls, val loss rises | Too many parameters for the signal | Weight decay, best-val epoch; compare seeds | 2026-12-24 |
 | Normalization leakage | Backtest beats live | Scaler fit on all data | Fit on train only | 2026-12-24 |
 | Class imbalance | Predicts one class | Up/down skew | Class weights; report majority baseline | 2026-12-24 |
