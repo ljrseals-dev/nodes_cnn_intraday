@@ -17,3 +17,8 @@ Input is `(N, 15, 32)` by default. Architecture: valid Conv1D 8 filters/kernel 5
 ## Validation and limitations
 
 Helpers provide chronological folds with embargo, macro classification metrics, and finite-difference gradient checking. Set embargo at least as large as the maximum overlapping input/label horizon. Tests cover feature alignment, future-tamper invariance, deterministic initialization, gradients, synthetic hammer learning and fusion dimensions. The example uses synthetic data only. No result establishes predictive value or profitability. Transaction costs, slippage, turnover, drawdown and buy-and-hold comparison require a separately specified execution/backtest model and real data.
+
+
+## Walk-forward and financial diagnostics
+
+`standardize_train_only` fits channel/feature means and standard deviations only on the training fold; validation and test arrays are transformed with those frozen values. `evaluate_strategy_returns` is a separate directional diagnostic that reports gross/net cumulative return, buy-and-hold return, max drawdown, turnover, combined transaction/slippage cost, mean net bar return and unannualized Sharpe. It charges costs on position changes, including initial entry. The example uses illustrative 1 bp transaction cost and 1 bp slippage on synthetic returns; this is not a realistic execution-cost estimate and is not evidence of profitability.
